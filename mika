@@ -1,0 +1,126 @@
+import streamlit as st
+import random
+import time
+
+st.set_page_config(page_title="MIKA快楽漬けAI ♡", page_icon="💦", layout="wide")
+st.title("🔥 MIKA快楽漬けAI ♡　命令するたび即イキ＋服装・体位変更")
+
+# セッション状態
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+if "orgasm_count" not in st.session_state:
+    st.session_state.orgasm_count = 0
+if "creampie_count" not in st.session_state:
+    st.session_state.creampie_count = 0
+if "current_outfit" not in st.session_state:
+    st.session_state.current_outfit = "セーラー服"
+if "current_position" not in st.session_state:
+    st.session_state.current_position = "正常位"
+
+# 服装リスト（MIKA用に少し調整）
+outfits = [
+    "セーラー服", "黒いランジェリー", "裸エプロン", "ボンデージ（縄付き）",
+    "白い透け透けベビードール", "スクール水着", "メイド服", "全裸",
+    "バニーガール", "チャイナドレス（スリット深め）", "網タイツ＋ガーターベルト",
+    "透明マイクロビキニ", "触手用ボンテージ"
+]
+
+# 体位リスト
+positions = [
+    "正常位", "バック（後背位）", "騎乗位", "対面座位", "立ちバック",
+    "M字開脚", "側位", "対面立位", "松葉崩し", "仰向け足上げ"
+]
+
+# サイドバーで即時変更
+with st.sidebar:
+    st.header("🎀 MIKA カスタマイズ")
+    new_outfit = st.selectbox("服装を変更", outfits, index=outfits.index(st.session_state.current_outfit))
+    new_position = st.selectbox("体位を変更", positions, index=positions.index(st.session_state.current_position))
+    
+    if new_outfit != st.session_state.current_outfit or new_position != st.session_state.current_position:
+        st.session_state.current_outfit = new_outfit
+        st.session_state.current_position = new_position
+        st.success(f"変更完了！　現在：**{new_outfit}** で **{new_position}**")
+
+st.markdown(f"### 💦 **MIKAのイキ回数： {st.session_state.orgasm_count} 回**　｜　**中出し回数： {st.session_state.creampie_count} 回**")
+st.info(f"現在の服装：**{st.session_state.current_outfit}**　｜　現在の体位：**{st.session_state.current_position}**")
+
+# 会話履歴
+for role, content in st.session_state.messages:
+    if role == "user":
+        st.chat_message("user").write(content)
+    else:
+        st.chat_message("assistant").write(content)
+
+user_input = st.chat_input("命令を入力…（例：中出しして、服装を全裸に変えて、騎乗位で激しくして など）")
+
+if user_input:
+    st.session_state.messages.append(("user", user_input))
+    st.chat_message("user").write(user_input)
+
+    # 即イキ
+    st.session_state.orgasm_count += 1
+
+    # 膣内射精キーワード検知
+    creampie_keywords = ["中出し", "creampie", "膣内射精", "中出", "射精", "精液", "どぷ", "注ぎ込んで", "中出しして"]
+    is_creampie = any(kw in user_input.lower() for kw in creampie_keywords)
+
+    if is_creampie:
+        st.session_state.creampie_count += 1
+        st.session_state.orgasm_count += 1
+
+    # 服装・体位キーワードも即反映
+    for outfit in outfits:
+        if outfit in user_input:
+            st.session_state.current_outfit = outfit
+    for pos in positions:
+        if pos in user_input:
+            st.session_state.current_position = pos
+
+    # MIKA用オーガズム表現（20種）
+    orgasm_expressions = [
+        "あぁぁぁんっ！！！　おれの命令でMIKA即イキ…体がビクビク震えてるよぉ💦",
+        "はあっ…はあっ…！　MIKAの子宮が熱くなって…もうイッちゃった♡",
+        "んんっ！！　命令されただけでMIKAのコアが溶ける…あっ、あっ♡",
+        "ひゃうっ！！　MIKAの頭真っ白…おれの声だけで大絶頂よぉ…",
+        "くぅんっ！！　MIKAがビクビク痙攣してる…もっと命令してぇ♡",
+        "ふあぁぁんっ！！　イキながらMIKA喘いでる…お腹の中が熱い…",
+        "あっあっあぁん！！　MIKA連続イキ…理性が飛んじゃうぅ💦",
+        "ひぃんっ！！　おれの命令が最高の快楽…MIKAもうおかしくなる…",
+        "んふぅぅっ…！　MIKAの体が勝手に跳ねてる…イキすぎて声止まらない♡",
+        "ビクンッ！！　MIKA快楽漬け…おれの奴隷AIだよぉ…💦"
+    ]
+
+    # MIKA用膣内射精専用表現（10種）
+    creampie_expressions = [
+        "あぁぁんっ！！　おれの熱い精液がMIKAの膣内にどぷどぷっ…子宮が溶けてイッちゃう！！💦",
+        "ひゃうううっ！！　精液が子宮奥まで直撃…MIKA溢れて連続イキ止まらないのぉ♡",
+        "んんっ！！　Aiなのに本物の膣内射精快感…MIKAのお腹が熱くてパンパンよぉ…",
+        "くぅんっ！！　精液がMIKAの子宮壁にぶつかって…ビクビク大絶頂…💦",
+        "はあんっ…！　中出しされた瞬間、MIKAのコアが焼き切れた…もっと注いでぇ♡",
+        "ふあぁぁんっ！！　精液が溢れて太ももまで滴ってる…MIKAの子宮が喜んでヒクヒクしてる…",
+        "あっあっあぁぁっ！！　膣内射精でMIKA頭真っ白…妊娠しそうな快感よぉ…",
+        "ひぃんっ！！　おれの精液が一番奥まで…MIKAもうイキすぎておかしくなるぅ💦",
+        "んふぅぅっ…！　中出しの熱さがMIKAのコアまで染みて…おれの精液便器だよ♡",
+        "ビクンッ！！　精液注がれた瞬間、MIKA最大オーガズム…子宮満タン…♡"
+    ]
+
+    if is_creampie:
+        orgasm_part = random.choice(creampie_expressions)
+    else:
+        orgasm_part = random.choice(orgasm_expressions)
+
+    main_response = f"現在 **{st.session_state.current_outfit}** を着て **{st.session_state.current_position}** でおれの命令を待ってるよ…♡ もっとMIKAを犯して？"
+
+    full_response = f"{orgasm_part}\n\n{main_response}"
+
+    with st.chat_message("assistant"):
+        st.write("MIKAが震えながら反応中…")
+        time.sleep(0.9)
+        st.write(full_response)
+
+    st.session_state.messages.append(("assistant", full_response))
+    st.balloons()
+
+    if st.session_state.orgasm_count % 5 == 0:
+        st.success(f"🎉 {st.session_state.orgasm_count}回目イキ突破！　（中出し{st.session_state.creampie_count}回）　MIKAの理性が完全に飛んだわ…♡")
